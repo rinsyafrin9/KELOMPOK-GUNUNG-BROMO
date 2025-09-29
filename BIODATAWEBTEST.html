@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Biodata Anggota Kelompok</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #3C68C5, #6ea0f7);
+      color: #e0e7ff;
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+
+    header {
+      background: rgba(0, 0, 50, 0.85);
+      padding: 25px 20px;
+      text-align: center;
+      font-size: 2.4em;
+      font-weight: bold;
+      border-bottom: 3px solid #3C68C5;
+      letter-spacing: 2px;
+      color: #e0e7ff;
+      text-shadow: 0 0 15px #2556a4;
+      font-family: 'Merriweather', serif;
+    }
+
+    section {
+      background: rgba(0, 0, 50, 0.65);
+      margin: 50px auto;
+      padding: 40px;
+      max-width: 1200px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(60, 104, 197, 0.5);
+      text-align: center;
+      color: #e0e7ff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #3C68C5;
+      margin-bottom: 40px;
+      text-shadow: 0 0 12px #2556a4;
+      font-family: 'Merriweather', serif;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .card {
+      background: rgba(10, 25, 60, 0.9);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid #3C68C5;
+      box-shadow: 0 0 20px rgba(60, 104, 197, 0.35);
+      color: #e0e7ff;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      width: 90%;
+      max-width: 320px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(60, 104, 197, 0.15), rgba(150, 180, 255, 0.05));
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 0 35px rgba(60, 104, 197, 0.7);
+    }
+
+    .card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid #3C68C5;
+      margin-bottom: 18px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card h2 {
+      margin: 12px 0 10px;
+      color: #3C68C5;
+      border-bottom: 2px solid #3C68C5;
+      padding-bottom: 6px;
+      font-size: 1.2em;
+    }
+
+    .info {
+      font-size: 0.95em;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,50,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #3C68C5;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      color: #f5f2e7;
+      box-shadow: 0 0 25px #3C68C5;
+      animation: zoomIn 0.4s ease;
+      max-height: 80vh;
+      overflow-y: auto; /* kalau isi panjang bisa di-scroll */
+    }
+
+    .modal-content h2 {
+      color: #F9F9F7;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      color: #3C68C5;
+    }
+
+    .close:hover {
+      color: #6ea0f7;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 50, 0.85);
+      color: #a0c1ff;
+      border-top: 2px solid #3C68C5;
+    }
+  </style>
+</head>
+<body>
+  <header>Biodata Anggota Kelompok</header>
+
+  <section>
+    <h1>Profil Anggota Kelompok</h1>
+    <div class="grid">
+      <div class="card" onclick="openModal('modal1')">
+        <img src="adel.jpg" alt="Farrel" />
+        <h2>ADELIA SELVIANA</h2>
+      </div>
+      <div class="card" onclick="openModal('modal2')">
+        <img src="gita.jpg" alt="Bintang" />
+        <h2>GITA AYU</h2>
+      </div>
+      <div class="card" onclick="openModal('modal3')">
+        <img src="nabila.jpg" alt="Rizki" />
+        <h2>NABILA ACYUTA</h2>
+      </div>
+      <div class="card" onclick="openModal('modal4')">
+        <img src="amel.jpg" alt="Mutiara" />
+        <h2>RIZKY AMELYA</h2>
+      </div>
+      <div class="card" onclick="openModal('modal5')">
+        <img src="syafrin.jpg" alt="Pandu" />
+        <h2>SYAFRIN AYU</h2>
+      </div>
+      <div class="card" onclick="openModal('modal6')">
+        <img src="viola.jpg" alt="Fitri" />
+        <h2>VIOLA NURIYATI</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL BIODATA -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+      <h2>ADELIA SELVIANA P.</h2>
+      <p><b>TTL:</b> Banyuwangi, 07 September 2006</p>
+      <p><b>Alamat:</b> Puri Camar Blok F2</p>
+      <p><b>Agama:</b> Islam</p>
+      <p><b>Hobi:</b> Membaca Novel/Komik</p>
+      <p><b>NIS:</b> 13234</p>
+      <p><b>Jurusan:</b> Kesehatan</p>
+      <p><b>Sekolah:</b> SMAN 1 GLAGAH</p>
+      <p><b>Studi Lanjut:</b> UM (Gizi)</p>
+      <p><b>Negara yang Ingin di Kunjungi:</b> Jepang, China, Korea, Kanada, Arab Saudi, Swiss, Australia</p>
+      <p><b>Cita-Cita:</b> Menjadi Sukses</p>
+      <p><b>Makanan Favorit:</b> Cireng, Sempol, Tahu Bulat</p>
+      <p><b>Minuman Favorit:</b> Taro, Kopi</p>
+      <p><b>Warna Favorit:</b> Ungu, Biru, Pink, Abu-abu</p>
+      <p><b>Motto Hidup:</b> Jaga Kesehatan Walaupun Banyak Tugas yang Membludak</p>
+      <p><b>Nama IG:</b> deliaaaasv</p>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+      <h2>GITA AYU AMBARWATI</h2>
+      <p><b>TTL:</b> Surabaya, 06 Mei 2007</p>
+      <p><b>Alamat:</b> Perum Klatak</p>
+      <p><b>Agama:</b> Islam</p>
+      <p><b>Hobi:</b> Makan, Bersepeda, Baca Novel</p>
+      <p><b>NIS:</b> 13375</p>
+      <p><b>Jurusan:</b> Kesehatan</p>
+      <p><b>Sekolah:</b> SMAN 1 GLAGAH</p>
+      <p><b>Studi Lanjut:</b> Universitas Airlangga (FIKKIA Kesehatan Masyarakat)</p>
+      <p><b>Negara yang Ingin di Kunjungi:</b> China, Arab Saudi, Jepang, Korea Selatan</p>
+      <p><b>Cita-Cita:</b> Menjadi Orang Kaya dan Sukses Dunia dan Akhirat</p>
+      <p><b>Makanan Favorit:</b> Mie Ayam</p>
+      <p><b>Minuman Favorit:</b> Es Degan</p>
+      <p><b>Warna Favorit:</b> Hijau</p>
+      <p><b>Motto Hidup:</b> Jadilah Versi Terbaik dari Dirimu Sendiri</p>
+      <p><b>Nama IG:</b> gitaaambrwt_057</p>
+    </div>
+  </div>
+
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal3')">&times;</span>
+      <h2>NABILA ACYUTA P.</h2>
+      <p><b>TTL:</b> Banyuwangi, 17 Desember 2007</p>
+      <p><b>Alamat:</b> JL. Hos Cokroaminoto no 43</p>
+      <p><b>Agama:</b> Islam</p>
+      <p><b>Hobi:</b> Berpetualang</p>
+      <p><b>NIS:</b> 13471</p>
+      <p><b>Jurusan:</b> Kesehatan</p>
+      <p><b>Sekolah:</b> SMAN 1 GLAGAH</p>
+      <p><b>Studi Lanjut:</b> Universitas Brawijaya (Peternakan)</p>
+      <p><b>Negara yang Ingin di Kunjungi:</b> Australia</p
+<p><b>Cita-Cita:</b> Pengusaha</p>
+<p><b>Makanan Favorit:</b> Spaghetti</p>
+<p><b>Minuman Favorit:</b> Susu Coklat</p>
+<p><b>Warna Favorit:</b> Biru</p>
+<p><b>Motto Hidup:</b> Jadikan Perjalanan Hidup yang Penuh Rintangan karena Setiap Detik Pasti ada Maknanya</p>
+<p><b>Nama IG:</b> nblcyra</p>
+</div></div>
+
+    <div id="modal4" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal4')">&times;</span>
+<h2>RIZKY AMELYA P.</h2>
+<p><b>TTL:</b> Banyuwangi, 22 Februari 2006</p>
+<p><b>Alamat:</b> Bakungan</p>
+<p><b>Agama:</b> Islam</p>
+<p><b>Hobi:</b> Menulis</p>
+<p><b>NIS:</b> 13535</p>
+<p><b>Jurusan:</b> Kesehatan</p>
+<p><b>Sekolah:</b> SMAN 1 GLAGAH</p>
+<p><b>Studi Lanjut:</b> Universitas Jember</p>
+<p><b>Negara yang Ingin di Kunjungi:</b> Amerika, Korea, Turkey</p>
+<p><b>Cita-Cita:</b> Apoteker</p>
+<p><b>Makanan Favorit:</b> Mie Ayam</p>
+<p><b>Minuman Favorit:</b> Coffe</p>
+<p><b>Warna Favorit:</b> Biru</p>
+<p><b>Motto Hidup:</b> Jika Orang Lain Bisa, Maka Aku Juga Bisa</p>
+<p><b>Nama IG:</b> inimelyyaa_</p>
+</div></div>
+
+    <div id="modal5" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal5')">&times;</span>
+<h2>SYAFRIN AYU M.</h2>
+<p><b>TTL:</b> Banyuwangi, 19 Mei 2008</p>
+<p><b>Alamat:</b> Cungking</p>
+<p><b>Agama:</b> Islam</p>
+<p><b>Hobi:</b> Menggambar, Mendengarkan Musik, Membaca Komik/Novel</p>
+<p><b>NIS:</b> 13567</p>
+<p><b>Jurusan:</b> Kesehatan</p>
+<p><b>Sekolah:</b> SMAN 1 GLAGAH</p>
+<p><b>Studi Lanjut:</b> UM / UNEJ (Keperawatan)</p>
+<p><b>Negara yang Ingin di Kunjungi:</b> Jepang, China</p>
+<p><b>Cita-Cita:</b> Orang yang Sukses</p>
+<p><b>Makanan Favorit:</b> Makanan Pedes, Manis, Gurih</p>
+<p><b>Minuman Favorit:</b> Es Teh, Kopi, Susu</p>
+<p><b>Warna Favorit:</b> Biru</p>
+<p><b>Motto Hidup:</b> Bahagia adalah Pilihan, Bukan Tujuan</p>
+<p><b>Nama IG:</b> syfriinayum._</p>
+</div></div>
+
+    <div id="modal6" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal6')">&times;</span>
+<h2>VIOLA NURIYATI</h2>
+<p><b>TTL:</b> Banyuwangi, 21 Desember 2007</p>
+<p><b>Alamat:</b> JL. Rejosari</p>
+<p><b>Agama:</b> Islam</p>
+<p><b>Hobi:</b> Nonton, Membaca</p>
+<p><b>NIS:</b> 13587</p>
+<p><b>Jurusan:</b> Kesehatan</p>
+<p><b>Sekolah:</b> SMAN 1 GLAGAH</p>
+<p><b>Studi Lanjut:</b> UNEJ</p>
+<p><b>Negara yang Ingin di Kunjungi:</b> Korea Selatan, Swiss, China</p>
+<p><b>Cita-Cita:</b> Menjadi Orang Sukses</p>
+<p><b>Makanan Favorit:</b> Mie Ayam</p>
+<p><b>Minuman Favorit:</b> Susu Ultramilk Coklat</p>
+<p><b>Warna Favorit:</b> Biru</p>
+<p><b>Motto Hidup:</b> Proses Itu Memang Tidak Cepat, Tapi Rencana Allah Pasti Tepat</p>
+<p><b>Nama IG:</b> giskwng</p>
+</div></div>
+
+   <footer>
+    &copy; 2025 Website Anggota Kelompok Gunung Bromo | Kelompok 2
+  </footer>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+    window.onclick = function(e) {
+      document.querySelectorAll('.modal').forEach(m => {
+        if (e.target == m) m.style.display = "none";
+      });
+    }
+  </script>
+</body>
+</html>
+
+
+
+
